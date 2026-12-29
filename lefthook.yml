@@ -1,13 +1,14 @@
 pre-commit:
-  parallel: true
+  piped: true # in order: fmt rewrites the files that lint and test read
   commands:
-    fmt:
+    1_fmt:
       glob: "*.zig"
       run: zig fmt {staged_files}
-    lint:
+      stage_fixed: true
+    2_lint:
       glob: "*.zig"
-      run: ziglint src build.zig
-    test:
+      run: ziglint
+    3_test:
       glob: "*.zig"
       run: zig build test
 
