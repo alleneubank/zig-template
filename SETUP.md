@@ -63,4 +63,4 @@ git add -A && git commit -m "init: set up project from zig-template"
 - `.ziglint.zon` — linter config, customize rules as needed
 - `lefthook.yml` — git hooks for fmt/lint/test
 - `.github/workflows/ci.yml` — CI pipeline
-- `.github/workflows/update-deps.yml` — weekly toolchain update. It pushes to `main` and fails if a branch rule blocks that push. When a new release breaks a check, the job fails and leaves `main` as it was; move the pins by hand with `mise upgrade --bump` and fix the code. It does not update the GitHub Actions pinned in the workflows.
+- `.github/workflows/update-deps.yml` — weekly toolchain update. It pushes to `main`, then starts CI on that commit; it fails if a branch rule blocks the push. When a new release breaks a check, the job fails and leaves `main` as it was; move the pins by hand with `mise upgrade --bump` and fix the code. It does not update the GitHub Actions pinned in the workflows.

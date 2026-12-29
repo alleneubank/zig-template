@@ -6,14 +6,15 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write
+  actions: write # start CI
+  contents: write # push the update
 
 jobs:
   update:
     name: Update Dependencies
     # macOS, so a bump to a release without macOS builds fails here instead of
-    # landing a lockfile that `mise install --locked` rejects on a Mac. CI's
-    # Linux jobs cover the other side.
+    # landing a lockfile that `mise install --locked` rejects on a Mac. The
+    # CI run started after the push covers Linux.
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -23,9 +24,12 @@ jobs:
         run: mise upgrade --bump && mise install --locked
 
       - name: Verify
-        run: zig build test && zig build fmt && zig build docs && ziglint
+        # Through mise, because PATH still points at the tools from before the upgrade.
+        run: mise exec -- sh -c 'zig build test && zig build fmt && zig build docs && ziglint'
 
       - name: Commit and push
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
@@ -35,4 +39,6 @@ jobs:
           else
             git commit -m "chore: weekly dependency updates"
             git push
+            # GitHub starts no workflow for a push made with the job's own token.
+            gh workflow run ci.yml --ref "$GITHUB_REF_NAME"
           fi

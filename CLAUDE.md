@@ -45,7 +45,7 @@ mise.lock        # Locked tool URLs and checksums (`mise lock`)
 - **ziglint** — static analysis (prebuilt GitHub release; none for Intel Macs, where mise skips it)
 - **lefthook** — git hooks; pre-commit formats and re-stages the staged `.zig` files, then lints and tests; pre-push runs the fmt, lint and test checks
 - **zig fmt** — canonical formatter (built into zig)
-- **Weekly update job** — `.github/workflows/update-deps.yml` runs `mise upgrade --bump`, then all checks, and commits the new pins to `main`
+- **Weekly update job** — `.github/workflows/update-deps.yml` runs `mise upgrade --bump`, then all checks, and commits the new pins to `main` and starts CI there
 
 ## Conventions
 

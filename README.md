@@ -11,7 +11,7 @@ Zig project template with agentic-first tooling, a locked mise toolchain, and CI
 - **Autodoc** HTML documentation (`zig build docs`)
 - **lefthook** git hooks (format, lint, test)
 - **GitHub Actions** CI (test, format, docs, lint)
-- **Weekly update job** that moves the pins to the latest releases, runs every check, and commits to `main`
+- **Weekly update job** that moves the pins to the latest releases, runs every check, commits to `main`, and starts CI there
 - **CLAUDE.md** + **AGENTS.md** for AI-assisted development
 
 ## Requirements
