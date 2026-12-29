@@ -4,14 +4,15 @@ Zig project template with agentic-first tooling.
 
 ## Quick Reference
 
-- **Install tools:** `mise install --locked` (then `direnv allow` with .envrc, or prefix commands with `mise exec --`)
+- **Install tools:** `mise trust && mise install --locked` (then activate mise or run `direnv allow`; otherwise prefix commands, `git commit` and `git push` included, with `mise exec --`)
+- **Install git hooks:** `lefthook install`
 - **Build:** `zig build`
 - **Run:** `zig build run`
 - **Test:** `zig build test`
 - **Format check:** `zig build fmt`
 - **Lint:** `ziglint`
 - **Generate docs:** `zig build docs` (output in `zig-out/docs/`)
-- **All checks:** `zig build test && zig build fmt && ziglint`
+- **All checks:** `zig build test && zig build fmt && zig build docs && ziglint`
 
 ## Project Layout
 
@@ -21,7 +22,8 @@ src/main.zig     # Executable entry point (imports library)
 build.zig        # Build script (test, docs, fmt, run steps)
 build.zig.zon    # Package manifest (name, version, deps)
 .ziglint.zon     # Linter configuration
-mise.toml        # Toolchain pins (Zig 0.17.0, ziglint, lefthook, jq, ripgrep)
+lefthook.yml     # Git hooks
+mise.toml        # Toolchain pins (Zig, ziglint, lefthook, jq, ripgrep)
 mise.lock        # Locked tool URLs and checksums (`mise lock`)
 ```
 
@@ -29,7 +31,7 @@ mise.lock        # Locked tool URLs and checksums (`mise lock`)
 
 | Command | Description |
 |---------|-------------|
-| `zig build` | Build library and executable |
+| `zig build` | Build the executable |
 | `zig build run` | Run the executable |
 | `zig build run -- args` | Run with arguments |
 | `zig build test` | Run all unit tests |
@@ -39,10 +41,11 @@ mise.lock        # Locked tool URLs and checksums (`mise lock`)
 ## Tooling
 
 - **mise** — toolchain manager; `mise.toml` pins exact versions, `mise.lock` pins per-platform checksums for linux-x64, linux-arm64, macos-x64, macos-arm64
-- **Zig** — stable 0.17.0 (mise core backend)
-- **ziglint** — static analysis (prebuilt GitHub release; upstream ships no macos-x64 build)
-- **lefthook** — git hooks (fmt, lint, test on pre-commit)
+- **Zig** — latest stable; `.minimum_zig_version` in `build.zig.zon` is the oldest release the code supports, not the pin
+- **ziglint** — static analysis (prebuilt GitHub release; none for Intel Macs, where mise skips it)
+- **lefthook** — git hooks; pre-commit formats and re-stages the staged `.zig` files, then lints and tests; pre-push runs the fmt, lint and test checks
 - **zig fmt** — canonical formatter (built into zig)
+- **Weekly update job** — `.github/workflows/update-deps.yml` runs `mise upgrade --bump`, then all checks, and commits the new pins to `main` and starts CI there
 
 ## Conventions
 

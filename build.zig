@@ -42,8 +42,9 @@ pub fn build(b: *std.Build) void {
 
     // Documentation
     const docs_step = b.step("docs", "Generate documentation");
+    const docs_lib = b.addLibrary(.{ .name = "zig_template", .root_module = mod });
     const install_docs = b.addInstallDirectory(.{
-        .source_dir = mod_tests.getEmittedDocs(),
+        .source_dir = docs_lib.getEmittedDocs(),
         .install_dir = .prefix,
         .install_subdir = "docs",
     });
